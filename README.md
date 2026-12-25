@@ -1,57 +1,49 @@
 # Smart Route Navigation System
 
-**DSA Assignment 04 — Project 03**  
-**Language:** C++
+DSA Assignment 04, Project 03 (BSSE F25, IIUI)
 
-## Overview
+Finds the shortest route between two cities in a road network with non-negative distances, using Dijkstra's algorithm. Three implementations are compared.
 
-This project explores shortest-route calculation in a weighted road network using Dijkstra's algorithm. The goal is to implement and compare different graph representations and priority-selection approaches.
+## Implementations
 
-## Planned Implementations
+| File | Approach | Time | Space |
+|---|---|---|---|
+| `src/dijkstra_matrix.cpp` | Adjacency Matrix | O(V²) | O(V²) |
+| `src/dijkstra_list_linear.cpp` | Adjacency List + Linear Selection | O(V² + E) | O(V + E) |
+| `src/dijkstra_list_heap.cpp` | Adjacency List + Min Heap | O((V + E) log V) | O(V + E) |
 
-1. **Adjacency Matrix + Dijkstra** — graph stored in a 2D matrix.
-2. **Adjacency List + Linear Selection** — graph stored as adjacency lists; the next minimum-distance vertex is selected by linear search.
-3. **Adjacency List + Min Heap** — graph stored as adjacency lists; a min-priority queue selects the next vertex.
+## How to Run
 
-> Implementation and benchmark results will be added as the project is developed. No performance claims are made until the programs are tested.
-
-## Repository Structure
-
-```text
-smart-route-navigation-system-2/
-├── README.md
-├── src/          # C++ implementations
-├── test-data/    # Input graphs and test cases
-├── benchmark/    # Benchmark instructions/scripts
-├── results/      # Measured output and timing data
-├── graphs/       # Comparative charts
-└── report/       # Assignment report
+```powershell
+g++ src/dijkstra_list_heap.cpp -o src/dijkstra_list_heap.exe
+Get-Content test-data/sample.txt | .\src\dijkstra_list_heap.exe
 ```
 
-## Build and Run
+Input format: number of cities and roads, then one road per line (`city1 city2 distance`), then source and destination. Cities are numbered from 0.
 
-Build commands and usage examples will be added after the source files are committed.
+Expected result for the sample: distance **10**, route `0 -> 2 -> 1 -> 3 -> 4`.
 
-## Testing and Benchmarking
+## Benchmark
 
-All implementations will be tested with the same graph inputs so their correctness and execution time can be compared fairly. Benchmark results will be documented with the test environment and input sizes.
+```powershell
+g++ -O2 benchmark/benchmark.cpp -o benchmark/benchmark.exe
+.\benchmark\benchmark.exe
+```
 
-## Complexity Analysis
+Random connected graphs (fixed seed), average of 5 runs, graph building not timed. Sparse: E = 4V. Dense: E = V²/8.
 
-The final report will include the time and space complexity of each implementation, based on the actual code and the graph representation used.
+Results for 5000 cities (ms):
 
-## Team / Course Information
+| Graph | Matrix | List + Linear | List + Min Heap |
+|---|---|---|---|
+| Sparse | 52.00 | 35.75 | 0.97 |
+| Dense | 115.42 | 40.96 | 12.54 |
 
-- Course: Data Structures and Algorithms
-- Assignment: 04
-- Selected project: 03 — Smart Route Navigation System
+Full results: `results/benchmark_results.csv`
 
-## Project Status
+![Sparse graphs](graphs/sparse_graph.png)
+![Dense graphs](graphs/dense_graph.png)
 
-- [ ] Implement matrix-based Dijkstra
-- [ ] Implement adjacency-list Dijkstra with linear selection
-- [ ] Implement adjacency-list Dijkstra with min heap
-- [ ] Add test cases and verify correctness
-- [ ] Run benchmarks and save results
-- [ ] Add comparative charts
-- [ ] Complete the assignment report
+## Conclusion
+
+The Min Heap version was the fastest on large graphs, both sparse and dense. The matrix version was the slowest and needs the most memory.
