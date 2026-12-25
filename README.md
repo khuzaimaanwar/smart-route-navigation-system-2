@@ -1,6 +1,6 @@
 # Smart Route Navigation System
 
-DSA Assignment 04, Project 03 (BSSE F25, IIUI)
+
 
 Finds the shortest route between two cities in a road network with non-negative distances, using Dijkstra's algorithm. Three implementations are compared.
 
